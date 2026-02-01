@@ -4,9 +4,9 @@ import { FaLinkedinIn, FaInstagram, FaTwitter, FaEnvelope } from "react-icons/fa
 
 const Footer = () => {
   const theme = {
-    eerieBlack: "#1C2127",
-    columbiaBlue: "#BED4E9",
-    aliceBlue: "#E7F1FB",
+    eerieBlack: "#0f172a", // Deep slate
+    columbiaBlue: "#e0e7ff", // Light indigo
+    aliceBlue: "#f8fafc", // Light background
   };
 
   return (

@@ -33,7 +33,7 @@ const Events = () => {
   }
 
   return (
-    <section id="events" className="min-h-screen bg-gradient-to-b from-[#e0f2fe] to-[#c7e7fc] px-4 md:px-8">
+    <section id="events" className="min-h-screen bg-gradient-to-b from-[#f8fafc] via-[#e0e7ff] to-[#f1f5f9] px-4 md:px-8">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
@@ -44,16 +44,17 @@ const Events = () => {
         <h1
           className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight"
           style={{
-            background: "linear-gradient(to right, #1C2127, #0B385F)",
+            background: "linear-gradient(to right, #0f172a, #6366f1, #8b5cf6)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
+            fontFamily: "'Space Grotesk', sans-serif",
           }}
         >
           EVENTS
         </h1>
         <div
           className="h-1.5 w-40 mx-auto mt-4 rounded-full"
-          style={{ background: "linear-gradient(to right, #3373B0, #BED4E9)" }}
+          style={{ background: "linear-gradient(to right, #6366f1, #8b5cf6, #06b6d4)" }}
         ></div>
       </motion.div>
 
@@ -120,12 +121,18 @@ const Events = () => {
         className="container mx-auto py-16 px-4"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {departments.map((dept) => (
+          {departments.map((dept, index) => (
             <motion.div
               key={dept}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ type: "spring", stiffness: 400, damping: 17 }}
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ 
+                duration: 0.6, 
+                delay: 0.5 + (index * 0.1),
+                type: "spring",
+                stiffness: 100,
+                damping: 15
+              }}
             >
               <SpotlightCard name={dept} onClick={() => handleDepartmentClick(dept)} />
             </motion.div>

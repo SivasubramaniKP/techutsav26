@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
 :root {
+  /* Modern Tech Color Palette */
   --background: #ffffff;
-  --foreground: #171717;
-  --primary-color: #1e293b; /* Dark navy blue navbar */
+  --foreground: #0f172a;
+  --primary-color: #0f172a; /* Deep slate for navbar */
   --secondary-color: #ffffff; /* White background */
-  --accent-color: #0ea5e9; /* Light blue highlights */
+  --accent-color: #6366f1; /* Indigo - tech primary */
+  --accent-secondary: #8b5cf6; /* Purple - tech secondary */
+  --accent-cyan: #06b6d4; /* Cyan - tech highlight */
   --text-color: #1e293b; /* Dark text */
-  --card-bg: #f1f5f9; /* Soft light grayish blue cards */
-  --light-blue-bg: #e0f2fe; /* Light blue section background */
+  --text-light: #64748b; /* Light gray text */
+  --card-bg: #f8fafc; /* Soft light cards */
+  --card-border: #e2e8f0; /* Card borders */
+  --light-bg: #f1f5f9; /* Light section background */
+  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --gradient-tech: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
   
-  /* New variables for our components */
-  --flagship-primary: #3373B0;
-  --flagship-dark: #0B385F;
-  --flagship-light: #BED4E9;
+  /* Updated flagship colors */
+  --flagship-primary: #6366f1;
+  --flagship-dark: #0f172a;
+  --flagship-light: #e0e7ff;
+  --flagship-accent: #8b5cf6;
+  
+  /* Success/Error colors */
+  --success: #10b981;
+  --error: #ef4444;
+  --warning: #f59e0b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --font-mono: 'Space Grotesk', 'Inter', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-space-grotesk: 'Space Grotesk', sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,15 +48,25 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
   background-color: var(--secondary-color);
   color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tech/Symposium font for headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 /* Navbar */
 .navbar {
-  background-color: var(--primary-color) !important;
+  background: var(--gradient-tech) !important;
   color: white;
+  backdrop-filter: blur(10px);
 }
 
 .navbar a {
@@ -49,22 +74,24 @@ body {
 }
 
 .navbar a.active {
-  border-bottom: 2px solid var(--accent-color); /* Highlight active menu */
+  border-bottom: 2px solid var(--accent-cyan); /* Highlight active menu with cyan */
 }
 
 /* Cards */
 .card {
   background: var(--card-bg);
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
-  transition: transform 0.3s ease-in-out;
+  border: 1px solid var(--card-border);
+  box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  transition: all 0.3s ease-in-out;
   text-align: center;
   padding: 20px;
 }
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15);
+  box-shadow: 0px 10px 25px -5px rgba(99, 102, 241, 0.2), 0px 8px 10px -6px rgba(99, 102, 241, 0.1);
+  border-color: var(--accent-color);
 }
 
 .card h3 {
@@ -82,21 +109,25 @@ body {
 
 /* Buttons */
 .btn {
-  background-color: var(--accent-color);
+  background: var(--gradient-primary);
   color: white;
-  transition: 0.3s;
+  transition: all 0.3s ease;
   border-radius: 8px;
   padding: 10px 15px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
 }
 
 .btn:hover {
-  background-color: #0284c7;
-  transform: scale(1.05);
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  transform: translateY(-2px);
+  box-shadow: 0px 10px 20px -5px rgba(99, 102, 241, 0.4);
 }
 
 /* About Section Background */
 .about-section {
-  background-color: var(--light-blue-bg);
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
   padding: 50px 0;
   text-align: center;
 }
@@ -134,24 +165,27 @@ body {
 /* New styles for Flagship component */
 .flagship-card {
   background: var(--secondary-color);
+  border: 1px solid var(--card-border);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -1px rgba(0, 0, 0, 0.06);
   transition: all 0.3s ease;
 }
 
 .flagship-card:hover {
-  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0px 10px 25px -5px rgba(99, 102, 241, 0.2), 0px 8px 10px -6px rgba(99, 102, 241, 0.1);
   transform: translateY(-5px);
+  border-color: var(--accent-color);
 }
 
 .flagship-badge {
-  background: linear-gradient(to right, var(--flagship-primary), var(--flagship-light));
+  background: var(--gradient-primary);
   color: white;
   border-radius: 9999px;
   padding: 0.25rem 0.75rem;
   font-size: 0.875rem;
   display: inline-block;
+  font-weight: 500;
 }
 
 .flagship-title {
@@ -167,7 +201,7 @@ body {
 }
 
 .flagship-button {
-  background: linear-gradient(to right, var(--flagship-primary), var(--flagship-dark));
+  background: var(--gradient-primary);
   color: white;
   border-radius: 0.5rem;
   padding: 0.625rem 1.25rem;
@@ -175,11 +209,14 @@ body {
   display: inline-flex;
   align-items: center;
   transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
 }
 
 .flagship-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0px 10px 20px -5px rgba(99, 102, 241, 0.4);
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
 }
 
 /* Spotlight effect */
@@ -189,7 +226,7 @@ body {
 
 /* Event page styles */
 .event-hero {
-  background: linear-gradient(to right, var(--flagship-dark), var(--flagship-primary));
+  background: var(--gradient-tech);
   position: relative;
 }
 

@@ -6,13 +6,14 @@ import Image from "next/image";
 import { ArrowBack, Download, QrCode2, School, EventNote, Restaurant, Badge, Payment, HowToReg } from '@mui/icons-material';
 
 export default function Guidelines() {
-  // Using the same theme as in the navbar
+  // Modern tech theme
   const theme = {
-    eerieBlack: "#1C2127",
-    berkeleyBlue: "#0B385F",
-    uclaBlue: "#3373B0",
-    columbiaBlue: "#BED4E9",
-    aliceBlue: "#E7F1FB",
+    eerieBlack: "#0f172a", // Deep slate
+    berkeleyBlue: "#6366f1", // Indigo primary
+    uclaBlue: "#8b5cf6", // Purple secondary
+    columbiaBlue: "#e0e7ff", // Light indigo
+    aliceBlue: "#f8fafc", // Light background
+    accentCyan: "#06b6d4", // Cyan accent
   };
 
   return (

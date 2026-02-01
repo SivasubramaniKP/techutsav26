@@ -24,7 +24,15 @@ export async function POST(request) {
     await user.save();
 
     // Send the new OTP via email
-    await sendVerificationEmail(email, otp);
+    try {
+      await sendVerificationEmail(email, otp);
+    } catch (emailError) {
+      console.error("Failed to send verification email:", emailError);
+      return new Response(
+        JSON.stringify({ error: `Failed to send verification email: ${emailError.message}` }),
+        { status: 500 }
+      );
+    }
 
     return new Response(JSON.stringify({ message: "OTP resent successfully" }), { status: 200 });
   } catch (error) {

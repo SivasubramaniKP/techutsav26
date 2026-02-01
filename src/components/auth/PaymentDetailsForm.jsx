@@ -5,21 +5,20 @@ import styled, { ThemeProvider } from "styled-components";
 import { FiDownload } from "react-icons/fi";
 
 const theme = {
-  eerieBlack: "#1C2127",
-  berkeleyBlue: "#0B385F",
-  uclaBlue: "#3373B0",
-  columbiaBlue: "#BED4E9",
-  aliceBlue: "#E7F1FB",
+  eerieBlack: "#0f172a", // Deep slate
+  berkeleyBlue: "#6366f1", // Indigo primary
+  uclaBlue: "#8b5cf6", // Purple secondary
+  columbiaBlue: "#e0e7ff", // Light indigo
+  aliceBlue: "#f8fafc", // Light background
+  accentCyan: "#06b6d4", // Cyan accent
 };
 
 const FormContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1.5rem;
-  background-color: ${(props) => props.theme.aliceBlue};
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 0;
+  background: transparent;
   width: 100%;
   max-width: 400px;
   margin: auto;
@@ -36,14 +35,24 @@ const Input = styled.input`
   width: 100%;
   padding: 0.75rem;
   margin-bottom: 0.75rem;
-  border: 1px solid ${(props) => props.theme.columbiaBlue};
-  border-radius: 4px;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 8px;
   font-size: 1rem;
-  background: white;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
   color: ${(props) => props.theme.eerieBlack};
+  transition: all 0.3s ease;
+  
   &:focus {
     outline: none;
     border-color: ${(props) => props.theme.uclaBlue};
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  }
+  
+  &::placeholder {
+    color: ${(props) => props.theme.eerieBlack};
+    opacity: 0.6;
   }
 `;
 
@@ -51,14 +60,20 @@ const Select = styled.select`
   width: 100%;
   padding: 0.75rem;
   margin-bottom: 0.75rem;
-  border: 1px solid ${(props) => props.theme.columbiaBlue};
-  border-radius: 4px;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 8px;
   font-size: 1rem;
-  background: white;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
   color: ${(props) => props.theme.eerieBlack};
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
   &:focus {
     outline: none;
     border-color: ${(props) => props.theme.uclaBlue};
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
   }
 `;
 
@@ -81,7 +96,6 @@ const PaymentDetailsForm = ({ email, selectedDepartment, onSuccess, setError }) 
   const [formData, setFormData] = useState({
     transactionNumber: "",
     transactionScreenshot: null,
-    department: selectedDepartment || "", // Pre-fill if available
   });
 
   const [isClient, setIsClient] = useState(false);
@@ -100,27 +114,46 @@ const PaymentDetailsForm = ({ email, selectedDepartment, onSuccess, setError }) 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    // Validate file is selected
+    if (!formData.transactionScreenshot) {
+      setError("Please select a transaction screenshot");
+      return;
+    }
+
     const formDataToSend = new FormData();
     formDataToSend.append("transactionNumber", formData.transactionNumber);
     formDataToSend.append("transactionScreenshot", formData.transactionScreenshot);
-    formDataToSend.append("selectedDepartment", formData.department);
     formDataToSend.append("email", email);
 
     try {
       const res = await fetch("/api/auth/complete-registration", {
         method: "POST",
         body: formDataToSend,
-        credentials: "include",
+        credentials: "include", // Important: sends cookies with request
       });
+
+      // Try to parse response as JSON
+      let data;
+      try {
+        data = await res.json();
+      } catch (parseError) {
+        console.error("Failed to parse response:", parseError);
+        setError(`Server error (${res.status}). Please try again.`);
+        return;
+      }
+
       if (res.status === 200) {
         onSuccess();
       } else {
-        const data = await res.json();
-        setError(data.error || "Payment submission failed");
+        // Show the actual error message from the server
+        const errorMessage = data.error || data.message || "Payment submission failed";
+        console.error("Payment submission error:", errorMessage, "Status:", res.status);
+        setError(errorMessage);
       }
     } catch (error) {
       console.error("Payment submission error:", error);
-      setError("Payment submission failed");
+      setError(error.message || "Network error. Please check your connection and try again.");
     }
   };
 
@@ -140,17 +173,6 @@ const PaymentDetailsForm = ({ email, selectedDepartment, onSuccess, setError }) 
         </a>
         <form onSubmit={handleSubmit} style={{ width: "100%" }}>
           <FormTitle>Complete Registration – Payment Details</FormTitle>
-
-          {/* Department Dropdown */}
-          <Select name="department" value={formData.department} onChange={handleChange} required>
-            <option value="" disabled>
-              Confirm your preferred department
-            </option>
-            <option value="CSE">CSE</option>
-            <option value="IT">IT</option>
-            <option value="CSBS">CSBS</option>
-            <option value="DS">DS</option>
-          </Select>
 
           {/* Transaction Number Input */}
           <Input

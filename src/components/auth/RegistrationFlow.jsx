@@ -8,12 +8,13 @@ import PaymentDetailsForm from "./PaymentDetailsForm";
 
 // Styled Components
 const Container = styled.div`
-  max-width: 400px;
+  width: 100%;
+  max-width: 500px;
   margin: auto;
-  padding: 1.5rem;
-  background: #f9f9f9;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 0;
+  background: transparent;
+  position: relative;
+  z-index: 10;
 `;
 
 const ErrorText = styled.p`
@@ -72,9 +73,8 @@ const RegistrationFlow = () => {
     localStorage.setItem("registrationDepartment", selectedDepartment);
   }, [step, email, selectedDepartment]);
 
-  const handleBasicSuccess = (registeredEmail, prefDepartment) => {
+  const handleBasicSuccess = (registeredEmail) => {
     setEmail(registeredEmail);
-    setSelectedDepartment(prefDepartment);
     setError("");
     setStep(2);
   };

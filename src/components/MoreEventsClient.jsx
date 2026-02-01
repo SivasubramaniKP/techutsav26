@@ -12,11 +12,11 @@ import '@/styles/globals.css';
 
 
 const theme = {
-  eerieBlack: '#1C2127',
-  berkeleyBlue: '#0B385F',
-  uclaBlue: '#3373B0',
-  columbiaBlue: '#BED4E9',
-  aliceBlue: '#E7F1FB'
+  eerieBlack: '#0f172a', // Deep slate
+  berkeleyBlue: '#6366f1', // Indigo primary
+  uclaBlue: '#8b5cf6', // Purple secondary
+  columbiaBlue: '#e0e7ff', // Light indigo
+  aliceBlue: '#f8fafc' // Light background
 };
 
 const MoreEventsClient = ({ events, department }) => {

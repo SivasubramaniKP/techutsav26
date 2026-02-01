@@ -1,20 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link as ScrollLink } from "react-scroll";
 import Link from "next/link";
 import { useMediaQuery } from "@mui/material";
 import "@/styles/button.css";
 import CountdownTimer from "@/components/CountdownTImer";
-import Particles from "@/components/Particles";
 
-// Color theme
+// Modern tech theme
 const theme = {
-  eerieBlack: "#1C2127",
-  berkeleyBlue: "#0B385F",
-  uclaBlue: "#3373B0",
-  columbiaBlue: "#BED4E9",
-  aliceBlue: "#E7F1FB",
+  eerieBlack: "#0f172a", // Deep slate
+  berkeleyBlue: "#6366f1", // Indigo primary
+  uclaBlue: "#8b5cf6", // Purple secondary
+  columbiaBlue: "#e0e7ff", // Light indigo
+  aliceBlue: "#f8fafc", // Light background
+  accentCyan: "#06b6d4", // Cyan accent
 };
 
 const Home = ({ authenticated }) => {
@@ -28,6 +28,8 @@ const Home = ({ authenticated }) => {
   const isDesktop = useMediaQuery("(min-width:900px)");
   const isTablet = useMediaQuery("(min-width:600px)");
   const isMobile = useMediaQuery("(max-width:480px)");
+  const vantaRef = useRef(null);
+  const vantaEffect = useRef(null);
 
   // Typing effect
   useEffect(() => {
@@ -40,29 +42,82 @@ const Home = ({ authenticated }) => {
     }
   }, [currentIndex, fullText]);
 
+  // Vanta.js NET effect
+  useEffect(() => {
+    let effect = null;
+    
+    const loadVanta = async () => {
+      // Load Three.js
+      if (!window.THREE) {
+        const threeScript = document.createElement("script");
+        threeScript.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js";
+        threeScript.async = true;
+        document.body.appendChild(threeScript);
+        
+        await new Promise((resolve) => {
+          threeScript.onload = resolve;
+        });
+      }
+
+      // Load Vanta NET
+      if (!window.VANTA) {
+        const vantaScript = document.createElement("script");
+        vantaScript.src = "https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js";
+        vantaScript.async = true;
+        document.body.appendChild(vantaScript);
+        
+        await new Promise((resolve) => {
+          vantaScript.onload = resolve;
+        });
+      }
+
+      // Initialize Vanta effect
+      if (window.VANTA && vantaRef.current) {
+        effect = window.VANTA.NET({
+          el: vantaRef.current,
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200.00,
+          minWidth: 200.00,
+          scale: 1.00,
+          scaleMobile: 1.00,
+          color: 0x6366f1, // Indigo color matching theme
+          backgroundColor: 0xf8fafc, // Light background matching theme
+          points: 12.00,
+          maxDistance: 20.00,
+          spacing: 15.00,
+        });
+        vantaEffect.current = effect;
+      }
+    };
+
+    loadVanta();
+
+    // Cleanup
+    return () => {
+      if (vantaEffect.current) {
+        vantaEffect.current.destroy();
+      }
+    };
+  }, []);
+
   return (
     <section id="home" className="relative w-full min-h-screen bg-white">
-      {/* Particles background */}
-      <div className="absolute inset-0 w-full h-full z-0">
-        <Particles
-          particleCount={400} // Increased for more particles
-          particleSpread={8} // Reduced spread
-          speed={0.05}
-          particleColors={[theme.columbiaBlue, theme.aliceBlue, theme.uclaBlue]}
-          moveParticlesOnHover={true}
-          particleHoverFactor={0.7}
-          alphaParticles={true}
-          particleBaseSize={150} // Larger particles
-          cameraDistance={18} // Bring particles closer
-          disableRotation={false}
-        />
-      </div>
+      {/* Vanta.js NET 3D Background */}
+      <div 
+        ref={vantaRef}
+        className="absolute inset-0 w-full h-full z-0"
+        style={{
+          minHeight: "100vh",
+        }}
+      />
 
-      {/* Overlay gradient for improved particle visibility */}
+      {/* Overlay gradient for improved content visibility */}
       <div
         className="absolute inset-0 w-full h-full z-0"
         style={{
-          background: "linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(255,255,255,0.7))",
+          background: "linear-gradient(to bottom, rgba(248,250,252,0.3), rgba(248,250,252,0.5))",
         }}
       ></div>
 

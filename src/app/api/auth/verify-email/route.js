@@ -23,10 +23,29 @@ export async function POST(request) {
       );
     }
 
-    // Check if the OTP matches and is not expired
-    if (user.emailOTP !== otp || new Date() > user.emailOTPExpires) {
+    // Check if OTP exists
+    if (!user.emailOTP) {
       return new Response(
-        JSON.stringify({ error: "Invalid or expired OTP" }),
+        JSON.stringify({ error: "No OTP found. Please request a new OTP." }),
+        { status: 400 }
+      );
+    }
+
+    // Check if the OTP matches and is not expired
+    // Convert both to strings for comparison to handle any type mismatches
+    const storedOTP = String(user.emailOTP).trim();
+    const providedOTP = String(otp).trim();
+    
+    if (storedOTP !== providedOTP) {
+      return new Response(
+        JSON.stringify({ error: "Invalid OTP" }),
+        { status: 400 }
+      );
+    }
+
+    if (new Date() > user.emailOTPExpires) {
+      return new Response(
+        JSON.stringify({ error: "OTP has expired. Please request a new OTP." }),
         { status: 400 }
       );
     }

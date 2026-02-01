@@ -22,8 +22,18 @@ const userSchema = new mongoose.Schema({
   phoneNumber: {
     type: String,
     required: [true, "Phone is Empty"],
-    minLength: [10, "Length is Not 10 Characters"],
-    maxLength: [10, "Length is Not 10 Characters"],
+    validate: {
+      validator: function(v) {
+        // Remove all non-numeric characters and check if it's exactly 10 digits
+        const digitsOnly = v.replace(/\D/g, '');
+        return digitsOnly.length === 10;
+      },
+      message: "Phone number must be exactly 10 digits"
+    },
+    set: function(v) {
+      // Store only the numeric digits
+      return v.replace(/\D/g, '');
+    }
   },
   collegeName: {
     type: String,

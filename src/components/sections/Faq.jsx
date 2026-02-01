@@ -1,16 +1,18 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 import Question from "@/components/Question";
 import Particles from "@/components/Particles";
 import "@/styles/button.css"; // Adjust path if necessary
 
 const theme = {
-  eerieBlack: "#1C2127",
-  berkeleyBlue: "#0B385F",
-  uclaBlue: "#3373B0",
-  columbiaBlue: "#BED4E9",
-  aliceBlue: "#E7F1FB",
+  eerieBlack: "#0f172a", // Deep slate
+  berkeleyBlue: "#6366f1", // Indigo primary
+  uclaBlue: "#8b5cf6", // Purple secondary
+  columbiaBlue: "#e0e7ff", // Light indigo
+  aliceBlue: "#f8fafc", // Light background
+  accentCyan: "#06b6d4", // Cyan accent
 };
 
 const faqSections = [
@@ -127,9 +129,9 @@ const Faq = () => {
   };
 
   return (
-    <section id="faq" className="h-screen flex items-center justify-center bg-gray-600">
+    <section id="faq" className="h-screen flex items-center justify-center bg-gradient-to-b from-[#0f172a] to-[#1e293b]">
       <div
-        className="relative h-full bg-sky-100 flex items-center justify-center overflow-auto w-full px-3 py-4 sm:px-6 sm:py-8 lg:py-10"
+        className="relative h-full bg-gradient-to-b from-[#f8fafc] via-[#e0e7ff] to-[#f1f5f9] flex items-center justify-center overflow-auto w-full px-3 py-4 sm:px-6 sm:py-8 lg:py-10"
         ref={faqRef}
       >
         <div className="absolute inset-0 w-full h-full">
@@ -137,7 +139,7 @@ const Faq = () => {
             particleCount={200}
             particleSpread={10}
             speed={0.1}
-            particleColors={["#ffffff", "#a2d2ff", "#bde0fe"]}
+            particleColors={["#6366f1", "#8b5cf6", "#06b6d4", "#e0e7ff"]}
             moveParticlesOnHover={true}
             particleHoverFactor={2}
             alphaParticles={true}
@@ -175,21 +177,37 @@ const Faq = () => {
           {/* Category Buttons */}
           <div className="flex flex-wrap gap-2 justify-center mt-3 sm:mt-5">
             {faqSections.map((section, index) => (
-              <button
+              <motion.button
                 key={index}
                 onClick={() => setOpenSection(index)}
                 className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-semibold text-white text-sm sm:text-base transition-all duration-500 shadow-md ${
-                  openSection === index ? "bg-[#0b385f] scale-105" : "bg-[#3373b0]"
+                  openSection === index ? "scale-105" : ""
                 }`}
+                style={{
+                  background: openSection === index 
+                    ? "linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)"
+                    : "linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)",
+                  fontFamily: "'Space Grotesk', sans-serif",
+                }}
+                whileHover={{ 
+                  scale: 1.1,
+                  boxShadow: "0px 10px 20px -5px rgba(99, 102, 241, 0.4)"
+                }}
+                whileTap={{ scale: 0.95 }}
               >
                 {section.title}
-              </button>
+              </motion.button>
             ))}
           </div>
 
           {/* Questions Section */}
           {openSection !== null && (
-            <div className="mt-4 sm:mt-5 bg-white p-3 sm:p-5 rounded-xl shadow-lg w-full max-w-2xl mx-auto">
+            <motion.div 
+              className="mt-4 sm:mt-5 bg-white p-3 sm:p-5 rounded-xl shadow-lg w-full max-w-2xl mx-auto border border-[#e2e8f0]"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+            >
               {faqSections[openSection].faqs.map((faq, idx) => (
                 <Question
                   key={idx}
@@ -199,7 +217,7 @@ const Faq = () => {
                   onClick={() => toggleQuestion(openSection, idx)}
                 />
               ))}
-            </div>
+            </motion.div>
           )}
         </div>
       </div>

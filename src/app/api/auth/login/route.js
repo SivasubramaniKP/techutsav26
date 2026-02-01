@@ -5,6 +5,15 @@ import { serialize } from "cookie";
 
 export async function POST(request) {
   try {
+    // Validate JWT_SECRET is set
+    if (!process.env.JWT_SECRET) {
+      console.error("JWT_SECRET environment variable is not set");
+      return new Response(
+        JSON.stringify({ error: "Server configuration error. Please contact administrator." }),
+        { status: 500 }
+      );
+    }
+
     await connectToDatabase();
     const { email, password } = await request.json();
 
@@ -22,8 +31,8 @@ export async function POST(request) {
     const cookie = serialize("auth-token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
-      maxAge: 60 * 60 * 24 * 7,
+      sameSite: process.env.NODE_ENV === "production" ? "strict" : "lax", // Use "lax" in development for better compatibility
+      maxAge: 60 * 60 * 24 * 7, // 7 days
       path: "/",
     });
 
